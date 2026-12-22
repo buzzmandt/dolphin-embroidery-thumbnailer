@@ -1,5 +1,8 @@
 # Dolphin Embroidery Thumbnailer
 
+![Dolphin showing multi-color embroidery thumbnails](docs/dolphin-preview.png)
+
+
 A KDE Plasma 6 / Dolphin thumbnailer plugin for machine embroidery files (.dst, .pes), rendering multi-color stitch previews via pyembroidery and Pillow.
 
 ## Dependencies
