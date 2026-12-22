@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-dst">
+    <comment>Tajima DST Embroidery File</comment>
+    <glob pattern="*.dst"/>
+    <glob pattern="*.DST"/>
+  </mime-type>
+  <mime-type type="application/x-pes">
+    <comment>Brother PES Embroidery File</comment>
+    <glob pattern="*.pes"/>
+    <glob pattern="*.PES"/>
+  </mime-type>
+</mime-info>
