@@ -1,12 +1,21 @@
-find . -maxdepth 3 -name "embroiderythumbnailer.json" -exec head -n 100 {} +
-
-
-ls -la /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/ | grep -E "svg|embroidery"
-
-
-cmake --build build && sudo cmake --install build
-sudo cp -f /usr/lib/x86_64-linux-gnu/plugins/kf6/thumbcreators/embroiderythumbnailer.so \
+stat -c "%y %s %n" \
+  /usr/lib/x86_64-linux-gnu/plugins/kf6/thumbcreators/embroiderythumbnailer.so \
   /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so
-kquitapp6 dolphin 2>/dev/null || true
-rm -f ~/.cache/ksycoca6_*
-kbuildsycoca6 --noincremental
+
+
+
+  python3 - <<'EOF'
+import subprocess
+for name in ("imagethumbnail.so", "embroiderythumbnailer.so"):
+    p = f"/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/{name}"
+    out = subprocess.check_output(["readelf", "-p", ".note.qt.metadata", p], text=True, errors="ignore")
+    print("===", name)
+    for line in out.splitlines():
+        if any(k in line for k in ("KPlugin", "Mime", "Cache", "Name", "X-KDE")):
+            print(" ", line.strip()[:160])
+EOF
+
+
+
+
+strings /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so | grep -E "Embroidery Files|x-dst|x-pes"
