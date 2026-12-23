@@ -41,3 +41,13 @@ install(CODE "
         execute_process(COMMAND update-mime-database \"\$ENV{CMAKE_INSTALL_PREFIX}/${KDE_INSTALL_DATADIR}/mime\")
     endif()
 " COMPONENT Devel)
+
+include(GNUInstallDirs)
+install(CODE "
+    if(NOT DEFINED ENV{DESTDIR})
+        set(_mime_dir \"${CMAKE_INSTALL_FULL_DATADIR}/mime\")
+        if(EXISTS \"\${_mime_dir}/packages\")
+            execute_process(COMMAND update-mime-database \"\${_mime_dir}\")
+        endif()
+    endif()
+" COMPONENT Devel)
