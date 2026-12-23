@@ -5,6 +5,10 @@ kmimetypefinder drawing.pes 2>/dev/null || xdg-mime query filetype /path/to/draw
 grep -n -C 5 -i "pes" /usr/share/mime/packages/embroidery-mime.xml /usr/share/mime/application/x-pes.xml 2>/dev/null
 
 
+kquitapp6 dolphin 2>/dev/null || true
+QT_LOGGING_RULES="kf.kio.workers.thumbnail*=true;kf.kio.gui.previewjob*=true" dolphin --nofork 2>&1 | grep -i -E "pes|embroidery|thumb|error|fail"
+
+
 
 ---Sticky---
 
