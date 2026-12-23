@@ -4,3 +4,5 @@ strings "$(find /usr -name 'embroiderythumbnailer.so' | head -n1)" | grep -i -E 
 
 qtpaths6 --plugin-dir
 ls -la "$(qtpaths6 --plugin-dir)/kf6/thumbcreators" 2>/dev/null
+
+dpkg -L $(dpkg -l | awk '/thumbnail|kio.*extras/ {print $2}' | tr '\n' ' ') 2>/dev/null | grep -E 'thumbcreator.*\.so$' | head -n 20
