@@ -31,3 +31,13 @@ install(TARGETS embroiderythumbnailer
 install(FILES mime/embroidery-mime.xml
     DESTINATION ${KDE_INSTALL_DATADIR}/mime/packages
 )
+
+install(PROGRAMS bin/embroidery-thumb
+    DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+install(CODE "
+    if(NOT DEFINED ENV{DESTDIR})
+        execute_process(COMMAND update-mime-database \"\$ENV{CMAKE_INSTALL_PREFIX}/${KDE_INSTALL_DATADIR}/mime\")
+    endif()
+" COMPONENT Devel)
