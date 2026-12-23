@@ -1,8 +1,4 @@
-qtpaths6 --locate-file ... # or inspect the built .so directly:
-strings "$(find /usr -name 'embroiderythumbnailer.so' | head -n1)" | grep -i -E "Embroidery Files|application/x-dst|KPlugin" | head -n 20
-
-
-qtpaths6 --plugin-dir
-ls -la "$(qtpaths6 --plugin-dir)/kf6/thumbcreators" 2>/dev/null
-
-dpkg -L $(dpkg -l | awk '/thumbnail|kio.*extras/ {print $2}' | tr '\n' ' ') 2>/dev/null | grep -E 'thumbcreator.*\.so$' | head -n 20
+sudo rm -rf /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreators
+sudo rm -f /usr/local/lib/x86_64-linux-gnu/plugins/kf6/thumbcreator/embroiderythumbnailer.so
+sudo cp -f /usr/lib/x86_64-linux-gnu/plugins/kf6/thumbcreator/embroiderythumbnailer.so \
+  /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so 2>/dev/null || true
