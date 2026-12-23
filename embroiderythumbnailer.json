@@ -1,12 +1,13 @@
 {
     "KPlugin": {
-        "MimeTypes": [
-            "application/x-dst",
-            "application/x-pes"
-        ],
+        "Id": "embroiderythumbnailer",
         "Name": "Embroidery Files",
         "Description": "Stitch previews for machine embroidery files"
     },
+    "MimeTypes": [
+        "application/x-dst",
+        "application/x-pes"
+    ],
     "X-KDE-ThumbCreator-CacheThumbnail": true,
     "X-KDE-ThumbCreator-UseCursorSize": false
 }
