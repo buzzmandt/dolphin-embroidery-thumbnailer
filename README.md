@@ -9,7 +9,7 @@ Multi-color stitch thumbnails for machine embroidery files (`.dst`, `.pes`, etc.
 ```bash
 pip install pyembroidery pillow
 
-git clone [https://github.com/buzzmandt/dolphin-embroidery-thumbnailer.git](https://github.com/buzzmandt/dolphin-embroidery-thumbnailer.git)
+git clone https://github.com/buzzmandt/dolphin-embroidery-thumbnailer.git
 
 cd dolphin-embroidery-thumbnailer
 
