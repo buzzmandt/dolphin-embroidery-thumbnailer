@@ -1,16 +1,8 @@
-head -n 1 /usr/bin/embroidery-thumb
-ls -x ~/.local/share/embroidery-venv/bin/python3
+sudo install -Dm644 /usr/lib/x86_64-linux-gnu/plugins/kf6/thumbcreator/embroiderythumbnailer.so \
+  /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so
 
 
-sudo sed -i "1s|^#!.*|#!$HOME/.local/share/embroidery-venv/bin/python3|" /usr/bin/embroidery-thumb
-head -n 1 /usr/bin/embroidery-thumb
-
-
-embroidery-thumb 256 ~/Documents/drawing.pes /tmp/pes-test.png && file /tmp/pes-test.png
-
-
-
-
-sudo sed -i '1s|^#!.*|#!'"$HOME"'/.local/share/embroidery-venv/bin/python3|' /usr/bin/embroidery-thumb
-head -n 1 /usr/bin/embroidery-thumb
-embroidery-thumb 256 ~/Documents/drawing.pes /tmp/pes-test.png && file /tmp/pes-test.png
+rm -rf ~/.cache/thumbnails/*
+kbuildsycoca6 --noincremental
+kquitapp6 dolphin 2>/dev/null || true
+dolphin &
