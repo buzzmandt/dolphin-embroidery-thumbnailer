@@ -1,14 +1,8 @@
-head -n 5 ~/dolphin-embroidery-thumbnailer/bin/embroidery-thumb
-sudo install -m 0755 ~/dolphin-embroidery-thumbnailer/bin/embroidery-thumb /usr/local/bin/embroidery-thumb
-
-
-
-embroidery-thumb 256 ~/Documents/drawing.pes /tmp/pes-test.png
-echo "exit=$?"
-file /tmp/pes-test.png 2>/dev/null || true
-
-
-kquitapp6 dolphin 2>/dev/null || true
-pkill -f "thumbnail" 2>/dev/null || true
-rm -rf ~/.cache/thumbnails/* 2>/dev/null || true
-dolphin ~/Documents &
+install(CODE "
+    if(NOT DEFINED ENV{DESTDIR})
+        set(_mime_dir \"${CMAKE_INSTALL_FULL_DATADIR}/mime\")
+        if(EXISTS \"\${_mime_dir}/packages\")
+            execute_process(COMMAND update-mime-database \"\${_mime_dir}\")
+        endif()
+    endif()
+" COMPONENT Devel)
