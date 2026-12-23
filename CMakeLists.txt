@@ -16,7 +16,7 @@ find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
 find_package(KF6 REQUIRED COMPONENTS KIO CoreAddons)
 
 add_library(embroiderythumbnailer MODULE
-    src/embroiderythumbnailer.cpp
+    embroiderycreator.cpp
 )
 
 target_link_libraries(embroiderythumbnailer PRIVATE
@@ -47,16 +47,12 @@ install(TARGETS embroiderythumbnailer
     DESTINATION "${THUMBCREATOR_INSTALL_DIR}"
 )
 
-# Helper wrapper + Python renderer
+# Helper wrapper (remove if your repo doesn't have a separate Python file)
 install(PROGRAMS bin/embroidery-thumb
     DESTINATION "${CMAKE_INSTALL_BINDIR}"
 )
 
-install(FILES bin/embroidery_thumb.py
-    DESTINATION "${CMAKE_INSTALL_DATADIR}/embroidery-thumbnailer"
-)
-
-# Shared MIME XML
+# Shared MIME XML (update path if yours is at the repo root instead of data/)
 install(FILES data/embroidery-mime.xml
     DESTINATION "${CMAKE_INSTALL_DATADIR}/mime/packages"
 )
