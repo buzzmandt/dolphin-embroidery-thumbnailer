@@ -1,4 +1,8 @@
-
+rm -rf build
+cmake -B build -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build
+sudo cmake --install build
+grep -n "thumbcreator" build/install_manifest.txt
 
 
 
