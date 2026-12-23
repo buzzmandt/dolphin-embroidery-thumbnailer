@@ -25,7 +25,7 @@ target_link_libraries(embroiderythumbnailer PRIVATE
 )
 
 install(TARGETS embroiderythumbnailer
-    DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf6/thumbcreator
+    DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf6/thumbcreators
 )
 
 install(FILES mime/embroidery-mime.xml
