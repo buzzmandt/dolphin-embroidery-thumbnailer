@@ -1,8 +1,17 @@
-sudo install -Dm644 /usr/lib/x86_64-linux-gnu/plugins/kf6/thumbcreator/embroiderythumbnailer.so \
-  /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so
+sudo rm -f \
+  /usr/lib/x86_64-linux-gnu/plugins/kf6/thumbcreator/embroiderythumbnailer.so \
+  /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so \
+  /usr/bin/embroidery-thumb \
+  /usr/share/mime/packages/embroidery-mime.xml
+sudo rm -rf /usr/share/embroidery-thumbnailer
+sudo update-mime-database /usr/share/mime
+
+
+cd ~/dolphin-embroidery-thumbnailer && rm -rf build
+
+cd ~ && rm -rf ~/dolphin-embroidery-thumbnailer
 
 
 rm -rf ~/.cache/thumbnails/*
 kbuildsycoca6 --noincremental
 kquitapp6 dolphin 2>/dev/null || true
-dolphin &
