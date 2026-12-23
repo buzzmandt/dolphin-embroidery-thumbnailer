@@ -1,8 +1,8 @@
-ls -la /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so
+grep -rn -E "x-dst|x-pes" /usr/share/mime/packages/ /usr/share/mime/application/ 2>/dev/null | head -n 20
 
 
-ldd /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so | grep -i "not found" || echo "All shared libs found"
-QT_LOGGING_RULES="kf.coreaddons.*=true;kf.kio.*=true" dolphin --nofork 2>&1 | grep -i -E "embroidery|thumb|plugin|metadata|json" | head -n 30
+QT_LOGGING_RULES="kf.coreaddons.kpluginfactory.debug=true;kf.kio.core.debug=true;kf.kio.gui.debug=true" \
+  dolphin --nofork 2>&1 | grep -i -E "embroidery|thumb|plugin|metadata|json|factory|iid" | head -n 40
 
 
-grep -n -C 5 -i "preview" ~/.config/dolphinrc 2>/dev/null || echo "No PreviewSettings override"
+  grep -n -E "class |ThumbnailCreator|ThumbCreator|K_PLUGIN_CLASS|Q_PLUGIN_METADATA|Q_INTERFACES" embroiderycreator.h embroiderycreator.cpp
