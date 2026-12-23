@@ -22,7 +22,10 @@ Then restart Dolphin:
 ```bash
 kquitapp6 dolphin; kbuildsycoca6 --noincremental; dolphin &
 
+
 Press F12 (or open Configure → Configure Dolphin… → General → Previews), make sure Previews is checked on, and enable the embroidery thumbnail option.
+
+
 Troubleshooting
 
     No thumbnails: Confirm previews are checked on under Configure Dolphin… → General → Previews, run kbuildsycoca6 --noincremental, and check that bin/embroidery-thumb is executable.
