@@ -1,14 +1,10 @@
-
-kquitapp6 dolphin 2>/dev/null || true
 QT_LOGGING_RULES="kf.kio.workers.thumbnail*=true;kf.kio.gui.previewjob*=true;kf.coreaddons*=true" \
-  dolphin --nofork 2>&1 | tee /tmp/dolphin-pes.log
+  dolphin ~/Documents 2>&1 | tee /tmp/dolphin-pes.log
 
 
-ls -la ~/Documents/drawing.pes
-head -c 16 ~/Documents/drawing.pes | od -tx1 -tc
+grep -n -C 8 -i "pes\|0001\|offset\|header" embroiderycreator.cpp
 
 
-rm -rf ~/.cache/thumbnails/* ~/.cache/kioexec/* 2>/dev/null || true
 
 
 
