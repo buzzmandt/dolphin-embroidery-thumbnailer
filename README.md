@@ -7,6 +7,15 @@ Multi-color stitch thumbnails for machine embroidery files (`.dst`, `.pes`, and 
 
 ## Installation
 
+### Prep
+
+Clone the repository and enter the project directory:
+
+```bash
+git clone [https://github.com/buzzmandt/dolphin-embroidery-thumbnailer.git](https://github.com/buzzmandt/dolphin-embroidery-thumbnailer.git)
+cd dolphin-embroidery-thumbnailer
+```
+
 ### 1. Install Build Dependencies
 
 Pick the command for your distribution:
