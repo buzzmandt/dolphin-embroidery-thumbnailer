@@ -1,93 +1,14 @@
-find ~/dolphin-embroidery-thumbnailer -maxdepth 3 -iname "*thumb*" -o -iname "*.py" -o -iname "*.sh"
-
-
-mkdir -p ~/.local/bin
-cat <<'EOF' > ~/.local/bin/embroidery-thumb
-#!/usr/bin/env python3
-import sys, math
-import pyembroidery
-
-if len(sys.argv) < 4:
-    sys.exit(2)
-
-size = int(sys.argv[1])
-src, dst = sys.argv[2], sys.argv[3]
-pattern = pyembroidery.read(src)
-if pattern is None or not pattern.stitches:
-    sys.exit(1)
-
-coords = [(x, y) for x, y, cmd in pattern.stitches if cmd in (pyembroidery.STITCH, pyembroidery.SEW)]
-if not coords:
-    sys.exit(1)
-
-min_x = min(x for x, _ in coords)
-max_x = max(x for x, _ in coords)
-min_y = min(y for _, y in coords)
-max_y = max(y for _, y in coords)
-span = max(max_x - min_x, max_y - min_y, 1.0)
-
-pad = size * 0.08
-scale = (size - 2 * pad) / span
-
-surface = pyembroidery.EmbPattern()
-# Simple SVG/PNG fallback via Pillow if available, else exit non-zero
-try:
-    from PIL import Image, ImageDraw
-except ImportError:
-    sys.exit(1)
-
-img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-draw = ImageDraw.Draw(img)
-
-cx = (min_x + max_x) / 2.0
-cy = (min_y + max_y) / 2.0
-
-def to_px(x, y):
-    return (size / 2.0 + (x - cx) * scale, size / 2.0 + (y - cy) * scale)
-
-prev = None
-color = (220, 220, 220, 255)
-for x, y, cmd in pattern.stitches:
-    if cmd == pyembroidery.COLOR_CHANGE:
-        prev = None
-        continue
-    if cmd in (pyembroidery.STITCH, pyembroidery.SEW):
-        pt = to_px(x, y)
-        if prev is not None:
-            draw.line([prev, pt], fill=color, width=max(1, size // 128))
-        prev = pt
-    elif cmd in (pyembroidery.JUMP, pyembroidery.TRIM):
-        prev = None
-
-img.save(dst, "PNG")
-EOF
-chmod +x ~/.local/bin/embroidery-thumb
+head -n 5 ~/dolphin-embroidery-thumbnailer/bin/embroidery-thumb
+sudo install -m 0755 ~/dolphin-embroidery-thumbnailer/bin/embroidery-thumb /usr/local/bin/embroidery-thumb
 
 
 
-
-
-
-
-
-
-embroidery-thumb 256 ~/Documents/drawing.pes /tmp/pes-test.png && file /tmp/pes-test.png
-
-
-
----Sticky---
-
-rm -rf build
-cmake -B build -DCMAKE_INSTALL_PREFIX=/usr
-cmake --build build
-sudo cmake --install build
-grep -n "thumbcreator" build/install_manifest.txt
-
-
+embroidery-thumb 256 ~/Documents/drawing.pes /tmp/pes-test.png
+echo "exit=$?"
+file /tmp/pes-test.png 2>/dev/null || true
 
 
 kquitapp6 dolphin 2>/dev/null || true
 pkill -f "thumbnail" 2>/dev/null || true
-rm -f ~/.cache/ksycoca6_*
-kbuildsycoca6 --noincremental
-dolphin &
+rm -rf ~/.cache/thumbnails/* 2>/dev/null || true
+dolphin ~/Documents &
