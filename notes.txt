@@ -1,9 +1,9 @@
-QT_LOGGING_RULES="kf.kio.workers.thumbnail*=true;kf.kio.gui.previewjob*=true;kf.coreaddons*=true" \
-  dolphin ~/Documents 2>&1 | tee /tmp/dolphin-pes.log
+which embroidery-thumb || ls -la ~/.local/bin/embroidery-thumb
 
 
-grep -n -C 8 -i "pes\|0001\|offset\|header" embroiderycreator.cpp
-
+embroidery-thumb 256 ~/Documents/drawing.pes /tmp/pes-test.png
+echo "exit=$?"
+file /tmp/pes-test.png 2>/dev/null || true
 
 
 
