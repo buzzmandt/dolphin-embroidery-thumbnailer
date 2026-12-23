@@ -2,26 +2,29 @@
 
 ![Dolphin showing multi-color embroidery thumbnails](docs/dolphin-preview.png)
 
+Multi-color stitch thumbnails for machine embroidery files (`.dst`, `.pes`, etc.) in KDE Plasma 6 / Dolphin.
 
-A KDE Plasma 6 / Dolphin thumbnailer plugin for machine embroidery files (.dst, .pes), rendering multi-color stitch previews via pyembroidery and Pillow.
+## Install
 
-## Dependencies
+```bash
+pip install pyembroidery pillow
 
-- KDE Frameworks 6 development headers (KIO, ECM, CMake, C++ compiler)
-- Python 3 with pyembroidery and Pillow (a virtual environment is recommended)
+git clone [https://github.com/buzzmandt/dolphin-embroidery-thumbnailer.git](https://github.com/buzzmandt/dolphin-embroidery-thumbnailer.git)
 
-## Build & Install
+cd dolphin-embroidery-thumbnailer
 
-1. Build and install the KIO thumbnail plugin:
-   cmake -B build -DCMAKE_BUILD_TYPE=Release
-   cmake --build build -j
-   sudo cmake --install build
-2. Install the renderer script and make it executable:
-   mkdir -p ~/.local/bin
-   cp bin/embroidery-thumb ~/.local/bin/embroidery-thumb
-   chmod +x ~/.local/bin/embroidery-thumb
-   (If you use a virtualenv for pyembroidery and Pillow, point the shebang in ~/.local/bin/embroidery-thumb to that venv python3.)
-3. Install MIME definitions if needed (see mime/), then refresh KDE caches:
-   update-mime-database ~/.local/share/mime 2>/dev/null || true
-   kbuildsycoca6 --noincremental
-   rm -rf ~/.cache/thumbnails/fail/* ~/.cache/thumbnails/*/* 2>/dev/null || true
+cmake -B build && cmake --build build && sudo cmake --install build
+
+
+
+Then restart Dolphin:
+
+```bash
+kquitapp6 dolphin; kbuildsycoca6 --noincremental; dolphin &
+
+Press F12 (or open Configure → Configure Dolphin… → General → Previews), make sure Previews is checked on, and enable the embroidery thumbnail option.
+Troubleshooting
+
+    No thumbnails: Confirm previews are checked on under Configure Dolphin… → General → Previews, run kbuildsycoca6 --noincremental, and check that bin/embroidery-thumb is executable.
+
+    Bad file associations: Remove any stale application/x-kdeuser1 override and run update-mime-database ~/.local/share/mime.
