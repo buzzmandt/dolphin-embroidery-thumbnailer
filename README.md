@@ -45,16 +45,16 @@ sudo pacman -S kio extra-cmake-modules cmake base-devel python-pillow
 Install `pyembroidery` and `Pillow` into a shared virtual environment to avoid PEP 668 system conflicts:
 
 ```bash
-python3 -m venv ~/.local/share/embroidery-venv
-~/.local/share/embroidery-venv/bin/pip install pyembroidery pillow
+python3 -m venv ~/.local/share/embroidery-venv && ~/.local/share/embroidery-venv/bin/pip install pyembroidery pillow
 ```
 
 ### 3. Build and Install the Plugin
 
 ```bash
-cmake -B build
+cmake -B build -DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build
 sudo cmake --install build
+grep -E "thumbcreator|embroidery-thumb|embroidery-mime" build/install_manifest.txt
 ```
 
 ### 4. Refresh KDE's Cache and Restart Dolphin
