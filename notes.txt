@@ -1,15 +1,8 @@
-sudo cp -f /usr/lib/x86_64-linux-gnu/plugins/kf6/thumbcreator/embroiderythumbnailer.so \
-  /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so
-stat -c "%y %s %n" \
-  /usr/lib/x86_64-linux-gnu/plugins/kf6/thumbcreator/embroiderythumbnailer.so \
-  /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so
+
+kmimetypefinder drawing.pes 2>/dev/null || xdg-mime query filetype /path/to/drawing.pes
 
 
-
-echo "QT_PLUGIN_PATH=${QT_PLUGIN_PATH:-<unset>}"
-QT_LOGGING_RULES="kf.coreaddons.*=true;kf.kio.*=true" dolphin --nofork 2>&1 | grep -i -E "embroidery|thumbcreator|plugin|metadata" | head -n 30
-
-
+grep -n -C 5 -i "pes" /usr/share/mime/packages/embroidery-mime.xml /usr/share/mime/application/x-pes.xml 2>/dev/null
 
 
 
