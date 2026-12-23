@@ -1,2 +1,6 @@
 qtpaths6 --locate-file ... # or inspect the built .so directly:
 strings "$(find /usr -name 'embroiderythumbnailer.so' | head -n1)" | grep -i -E "Embroidery Files|application/x-dst|KPlugin" | head -n 20
+
+
+qtpaths6 --plugin-dir
+ls -la "$(qtpaths6 --plugin-dir)/kf6/thumbcreators" 2>/dev/null
