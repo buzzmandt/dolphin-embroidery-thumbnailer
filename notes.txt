@@ -1,1 +1,12 @@
-grep -rn -i -E "embroidery|x-dst|x-pes" ~/.config/ ~/.local/share/kio* ~/.cache/ 2>/dev/null | head -n 20
+find . -maxdepth 3 -name "embroiderythumbnailer.json" -exec head -n 100 {} +
+
+
+ls -la /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/ | grep -E "svg|embroidery"
+
+
+cmake --build build && sudo cmake --install build
+sudo cp -f /usr/lib/x86_64-linux-gnu/plugins/kf6/thumbcreators/embroiderythumbnailer.so \
+  /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so
+kquitapp6 dolphin 2>/dev/null || true
+rm -f ~/.cache/ksycoca6_*
+kbuildsycoca6 --noincremental
