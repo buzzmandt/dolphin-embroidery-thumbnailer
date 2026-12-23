@@ -1,8 +1,9 @@
+
 # Embroidery Thumbnailer for KDE 6 / Dolphin
 
-Multi-color stitch thumbnails for machine embroidery files (`.dst`, `.pes`, and more) in KDE Plasma 6 and Dolphin.
+![Dolphin showing multi-color embroidery thumbnails](docs/dolphin-preview.png)
 
-![Screenshot of embroidery file thumbnails in Dolphin](docs/screenshot.png)
+Multi-color stitch thumbnails for machine embroidery files (`.dst`, `.pes`, and more) in KDE Plasma 6 and Dolphin.
 
 ## Installation
 
