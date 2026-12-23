@@ -1,8 +1,9 @@
-install(CODE "
-    if(NOT DEFINED ENV{DESTDIR})
-        set(_mime_dir \"${CMAKE_INSTALL_FULL_DATADIR}/mime\")
-        if(EXISTS \"\${_mime_dir}/packages\")
-            execute_process(COMMAND update-mime-database \"\${_mime_dir}\")
-        endif()
-    endif()
-" COMPONENT Devel)
+head -n 1 /usr/bin/embroidery-thumb
+ls -x ~/.local/share/embroidery-venv/bin/python3
+
+
+sudo sed -i "1s|^#!.*|#!$HOME/.local/share/embroidery-venv/bin/python3|" /usr/bin/embroidery-thumb
+head -n 1 /usr/bin/embroidery-thumb
+
+
+embroidery-thumb 256 ~/Documents/drawing.pes /tmp/pes-test.png && file /tmp/pes-test.png
