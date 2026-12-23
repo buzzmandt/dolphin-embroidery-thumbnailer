@@ -1,4 +1,10 @@
-readelf -p .note.qt.metadata /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/svgthumbnail.so
+readelf -Ws /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so | grep -i -E "factory|EmbroideryCreator" | head -n 20
+nm -D --defined-only /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/svgthumbnail.so | grep -i -E "qt_plugin|factory"
 
 
-nm -D --defined-only /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so | grep -i -E "qt_plugin|KPluginFactory|EmbroideryCreator"
+python3 - <<'EOF'
+import subprocess
+p = "/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/thumbcreator/embroiderythumbnailer.so"
+print(subprocess.check_output(["file", p], text=True).strip())
+EOF
+grep -n -C 5 "K_PLUGIN_CLASS_WITH_JSON" embroiderycreator.cpp
